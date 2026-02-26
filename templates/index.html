@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Expense Classifier</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, sans-serif; margin: 40px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; }
+    .result { background: #f3f3f3; padding: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Expense Classifier</h1>
+    <p>Enter an expense to classify and store it.</p>
+
+    <form method="post" action="/classify">
+      <label>Description</label>
+      <input name="description" placeholder="Business lunch with client" required />
+
+      <label>Merchant</label>
+      <input name="merchant" placeholder="Cafe Bistro" required />
+
+      <label>Amount</label>
+      <input name="amount" type="number" step="0.01" placeholder="32.50" required />
+
+      <button type="submit">Classify</button>
+    </form>
+
+    {% if category %}
+    <div class="result">
+      <strong>Predicted Category:</strong> {{ category }}
+      <div><small>{{ description }} | {{ merchant }} | {{ amount }}</small></div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
